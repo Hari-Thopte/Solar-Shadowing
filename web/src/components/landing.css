@@ -1,0 +1,409 @@
+/* Landing page. Daylight palette: haze paper, ink, one sun-amber accent reserved for sunlight data. */
+.lp {
+  --paper: #eef3f6;
+  --paper-deep: #dde7ed;
+  --ink: #11202d;
+  --ink-soft: #46586a;
+  --line: #c4d1da;
+  --sun: #e89a00;
+  --sun-soft: #f6c35a;
+  --panel: #1d4f91;
+  --shade: #3c4c5c;
+  --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  min-height: 100svh;
+}
+.lp *,
+.lp *::before,
+.lp *::after {
+  box-sizing: border-box;
+}
+.lp a {
+  color: inherit;
+}
+.lp :focus-visible {
+  outline: 3px solid var(--panel);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Header */
+.lp-nav {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem max(clamp(1rem, 4vw, 3rem), calc((100vw - 72rem) / 2));
+  font-family: var(--display);
+  background: rgba(238, 243, 246, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.lp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.lp-brand svg {
+  flex: none;
+}
+.lp-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+.lp-nav-links button,
+.lp-nav-links a {
+  background: none;
+  border: 0;
+  padding: 0.35rem 0;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.lp-nav-links button:hover,
+.lp-nav-links a:hover {
+  color: var(--ink);
+}
+@media (max-width: 720px) {
+  .lp-nav-links a {
+    display: none;
+  }
+}
+
+/* Buttons */
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 1.02rem var(--display);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.lp-btn:hover {
+  background: #1d3448;
+  transform: translateY(-1px);
+}
+.lp-btn-small {
+  min-height: 2.5rem;
+  padding: 0.5rem 1.15rem;
+  font-size: 0.95rem;
+}
+.lp-link {
+  font: 600 1.02rem var(--display);
+  color: var(--ink);
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--sun);
+}
+
+/* Hero: the live scene fills the section; copy sits on a haze fade at the left */
+.lp-hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #cfe4f1 0%, var(--paper) 100%);
+}
+.lp-scene {
+  position: absolute;
+  inset: 0;
+}
+.lp-scene .viewport-canvas {
+  width: 100%;
+  height: 100%;
+}
+.lp-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--paper) 0%, rgba(238, 243, 246, 0.94) 30%, rgba(238, 243, 246, 0) 62%);
+  pointer-events: none;
+}
+.lp-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 37rem;
+  padding: 7rem clamp(1rem, 4vw, 3rem) 9rem max(clamp(1rem, 4vw, 3rem), calc((100vw - 72rem) / 2));
+}
+.lp h1,
+.lp h2,
+.lp h3 {
+  font-family: var(--display);
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.lp h1 {
+  font-size: clamp(2.5rem, 4.9vw, 4.2rem);
+  line-height: 1.02;
+  font-weight: 750;
+  font-stretch: 92%;
+}
+.lp-lede {
+  margin: 1.4rem 0 2rem;
+  max-width: 30rem;
+  color: var(--ink-soft);
+}
+.lp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Time control docked over the scene */
+.lp-clock {
+  position: absolute;
+  z-index: 3;
+  left: max(clamp(1rem, 4vw, 3rem), calc((100vw - 72rem) / 2));
+  right: clamp(1rem, 4vw, 3rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  display: grid;
+  grid-template-columns: auto minmax(8rem, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 46rem;
+  padding: 0.9rem 1.25rem;
+  background: rgba(238, 243, 246, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  font-family: var(--display);
+}
+.lp-time {
+  min-width: 4.8rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.lp-time small {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.lp-range {
+  width: 100%;
+  accent-color: var(--sun);
+  height: 2rem;
+  cursor: pointer;
+}
+.lp-readout {
+  display: flex;
+  gap: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.lp-readout div {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.lp-readout span {
+  margin-top: 0.2rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 900px) {
+  .lp-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+  }
+  .lp-hero-copy {
+    order: 1;
+  }
+  .lp-scene {
+    order: 2;
+  }
+  .lp-clock {
+    order: 3;
+  }
+  .lp-chart text {
+    font-size: 17px;
+  }
+  .lp-hero-copy {
+    padding: 6rem 1.25rem 1.5rem 1.25rem;
+    max-width: none;
+  }
+  .lp-scene {
+    position: relative;
+    height: 58svh;
+    min-height: 22rem;
+  }
+  .lp-scene::after {
+    background: linear-gradient(180deg, var(--paper) 0%, rgba(238, 243, 246, 0) 18%);
+  }
+  .lp-clock {
+    position: relative;
+    inset: auto;
+    margin: -1rem 1rem 1.5rem;
+    max-width: none;
+    grid-template-columns: auto 1fr;
+  }
+  .lp-readout {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Day section */
+.lp-section {
+  padding: clamp(3.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
+}
+.lp-wrap {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.lp-day {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.lp h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  line-height: 1.08;
+  font-weight: 700;
+}
+.lp-day p {
+  max-width: 30rem;
+  margin: 1.1rem 0 0;
+  color: var(--ink-soft);
+}
+.lp-day dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  margin: 1.75rem 0 0;
+  font-family: var(--display);
+}
+.lp-day dt {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.lp-day dd {
+  margin: 0.1rem 0 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.lp-day dd.lost {
+  color: #a4630a;
+}
+.lp-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.lp-chart text {
+  font-family: var(--display);
+  font-size: 11px;
+  fill: var(--ink-soft);
+}
+@media (max-width: 900px) {
+  .lp-day {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* What it measures */
+.lp-measure {
+  background: var(--paper-deep);
+}
+.lp-measure h2 {
+  max-width: 34rem;
+}
+.lp-measure ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+  list-style: none;
+  margin: 2.75rem 0 0;
+  padding: 0;
+}
+.lp-measure li {
+  padding-top: 1.1rem;
+  border-top: 3px solid var(--ink);
+}
+.lp-measure li:nth-child(1) {
+  border-color: var(--sun);
+}
+.lp-measure li:nth-child(2) {
+  border-color: #6aa6d6;
+}
+.lp-measure li:nth-child(3) {
+  border-color: #7a9a57;
+}
+.lp-measure h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.lp-measure li p {
+  margin: 0.6rem 0 0;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+.lp-note {
+  margin: 2.5rem 0 0;
+  max-width: 40rem;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+}
+@media (max-width: 800px) {
+  .lp-measure ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Closing call */
+.lp-close {
+  text-align: left;
+}
+.lp-close p {
+  max-width: 32rem;
+  margin: 1rem 0 1.75rem;
+  color: var(--ink-soft);
+}
+.lp-foot {
+  padding: 1.5rem clamp(1rem, 4vw, 3rem) 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+.lp-foot .lp-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
