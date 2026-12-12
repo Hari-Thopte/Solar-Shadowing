@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "solar-shadowing-sim"
+version = "0.2.0"
+description = "3D solar shadowing ray-casting, irradiance modeling, annual yield, and financial analysis toolkit."
+readme = "../README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+solar-sim = "solar_sim.cli:main"
+solar-sim-api = "solar_sim.api:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["solar_sim*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
